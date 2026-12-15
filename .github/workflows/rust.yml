@@ -1,4 +1,4 @@
-name: Rust checks
+name: Phantom Browser - Rust CI
 
 on:
   push:
@@ -6,14 +6,29 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: phantom-rust-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
-    name: Test Phantom core
+  rust:
+    name: Build and test Rust core
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
       - name: Check workspace
         run: cargo check --workspace
+
+      - name: Build workspace
+        run: cargo build --workspace --release
+
       - name: Run tests
         run: cargo test --workspace
