@@ -1,0 +1,12 @@
+/target
+**/target
+.DS_Store
+.idea/
+.vscode/
+*.keystore
+*.jks
+local.properties
+.gradle/
+build/
+DerivedData/
+*.xcuserstate
